@@ -14,8 +14,8 @@ WebOSWindow {
 
     property real level: __TVWEB_LEVEL__
     property real hue: Math.random()
-    property real velocityX: (Math.random() < 0.5 ? -1 : 1) * 114
-    property real velocityY: (Math.random() < 0.5 ? -1 : 1) * 83
+    property real velocityX: (Math.random() < 0.5 ? -1 : 1) * 148.2
+    property real velocityY: (Math.random() < 0.5 ? -1 : 1) * 107.9
     property double lastFrame: 0
 
     readonly property real rightEdge: width - mark.width
@@ -32,33 +32,33 @@ WebOSWindow {
         id: mark
 
         width: 216
-        height: 100
+        height: width * 465.84 / 1058.4
 
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: 1
-            text: "DVD"
-            color: screen.ink
-            font.pixelSize: 64
-            font.bold: true
-            font.italic: true
+        Image {
+            id: logo
+            anchors.fill: parent
+            source: "dvd-logo.svg"
+            // Rasterize the vector above its displayed size, including at 4K.
+            sourceSize.width: 864
+            sourceSize.height: 381
+            smooth: true
+            visible: false
         }
 
-        Rectangle {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: 70
-            width: 184
-            height: 28
-            radius: height / 2
-            color: screen.ink
-
-            Rectangle {
-                anchors.centerIn: parent
-                width: 38
-                height: 7
-                radius: height / 2
-                color: "black"
-            }
+        ShaderEffect {
+            anchors.fill: parent
+            property variant source: logo
+            property color tint: screen.ink
+            fragmentShader: "
+                varying highp vec2 qt_TexCoord0;
+                uniform sampler2D source;
+                uniform lowp vec4 tint;
+                uniform lowp float qt_Opacity;
+                void main() {
+                    lowp float alpha = texture2D(source, qt_TexCoord0).a;
+                    gl_FragColor = tint * alpha * qt_Opacity;
+                }
+            "
         }
     }
 
