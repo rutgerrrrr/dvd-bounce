@@ -14,12 +14,15 @@ WebOSWindow {
 
     property real level: __TVWEB_LEVEL__
     property real hue: Math.random()
-    property real velocityX: (Math.random() < 0.5 ? -1 : 1) * 148.2
-    property real velocityY: (Math.random() < 0.5 ? -1 : 1) * 107.9
-    property real startX: Math.random() * rightEdge
-    property real startY: Math.random() * bottomEdge
-    readonly property real firstX: velocityX > 0 ? rightEdge : 0
-    readonly property real firstY: velocityY > 0 ? bottomEdge : 0
+    readonly property real startPhaseX: Math.random() * 2
+    readonly property real startPhaseY: Math.random() * 2
+    property real phaseX: startPhaseX
+    property real phaseY: startPhaseY
+    readonly property bool movingRight: phaseX % 2 < 1
+    readonly property bool movingDown: phaseY % 2 < 1
+
+    onMovingRightChanged: changeColor()
+    onMovingDownChanged: changeColor()
 
     readonly property real rightEdge: width - mark.width
     readonly property real bottomEdge: height - mark.height
@@ -27,8 +30,8 @@ WebOSWindow {
     Item {
         id: mark
 
-        x: screen.startX
-        y: screen.startY
+        x: screen.rightEdge * (1 - Math.abs(screen.phaseX % 2 - 1))
+        y: screen.bottomEdge * (1 - Math.abs(screen.phaseY % 2 - 1))
         width: 302.4
         height: width * 465.84 / 1058.4
 
@@ -43,73 +46,26 @@ WebOSWindow {
         hue = (hue + 0.27 + Math.random() * 0.28) % 1;
     }
 
-    SequentialAnimation {
+
+    NumberAnimation {
+        target: screen
+        property: "phaseX"
+        from: screen.startPhaseX
+        to: screen.startPhaseX + 2
+        duration: Math.round(2 * screen.rightEdge / 148.2 * 1000)
+        easing.type: Easing.Linear
+        loops: Animation.Infinite
         running: screen.visible
-
-        XAnimator {
-            target: mark
-            from: screen.startX
-            to: screen.firstX
-            duration: Math.max(1, Math.round(Math.abs(screen.firstX - screen.startX) / Math.abs(screen.velocityX) * 1000))
-            easing.type: Easing.Linear
-        }
-        ScriptAction { script: screen.changeColor() }
-
-        SequentialAnimation {
-            loops: Animation.Infinite
-
-            XAnimator {
-                target: mark
-                from: screen.firstX
-                to: screen.rightEdge - screen.firstX
-                duration: Math.round(screen.rightEdge / Math.abs(screen.velocityX) * 1000)
-                easing.type: Easing.Linear
-            }
-            ScriptAction { script: screen.changeColor() }
-
-            XAnimator {
-                target: mark
-                from: screen.rightEdge - screen.firstX
-                to: screen.firstX
-                duration: Math.round(screen.rightEdge / Math.abs(screen.velocityX) * 1000)
-                easing.type: Easing.Linear
-            }
-            ScriptAction { script: screen.changeColor() }
-        }
     }
 
-    SequentialAnimation {
+    NumberAnimation {
+        target: screen
+        property: "phaseY"
+        from: screen.startPhaseY
+        to: screen.startPhaseY + 2
+        duration: Math.round(2 * screen.bottomEdge / 107.9 * 1000)
+        easing.type: Easing.Linear
+        loops: Animation.Infinite
         running: screen.visible
-
-        YAnimator {
-            target: mark
-            from: screen.startY
-            to: screen.firstY
-            duration: Math.max(1, Math.round(Math.abs(screen.firstY - screen.startY) / Math.abs(screen.velocityY) * 1000))
-            easing.type: Easing.Linear
-        }
-        ScriptAction { script: screen.changeColor() }
-
-        SequentialAnimation {
-            loops: Animation.Infinite
-
-            YAnimator {
-                target: mark
-                from: screen.firstY
-                to: screen.bottomEdge - screen.firstY
-                duration: Math.round(screen.bottomEdge / Math.abs(screen.velocityY) * 1000)
-                easing.type: Easing.Linear
-            }
-            ScriptAction { script: screen.changeColor() }
-
-            YAnimator {
-                target: mark
-                from: screen.bottomEdge - screen.firstY
-                to: screen.firstY
-                duration: Math.round(screen.bottomEdge / Math.abs(screen.velocityY) * 1000)
-                easing.type: Easing.Linear
-            }
-            ScriptAction { script: screen.changeColor() }
-        }
     }
 }

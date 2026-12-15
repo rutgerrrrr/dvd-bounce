@@ -38,3 +38,9 @@ The DVD logo is a trademark of its respective owners.
 Enables four-sample antialiasing on a layer at the displayed logo size and
 updates motion approximately 60 times per second. Movement speed remains
 time-based. Multisampling requires support from the TV graphics driver.
+
+## Version 1.3.1
+
+Uses continuously looping native NumberAnimation phases for both axes.
+Positions follow reflected paths without restarting animations at walls.
+Preserves logo size, speed, random starts, bounce colors and edge smoothing.
