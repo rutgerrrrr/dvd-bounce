@@ -8,7 +8,7 @@ It runs locally and silently.
 
 In Glasshouse, open **Screensaver → Community** and use the option to test
 from a URL. Enter `https://github.com/rutgerrrrr/dvd-bounce` if the repository
-is publicly accessible. You can also use the ZIP or copy the three source files
+is publicly accessible. You can also use the ZIP or copy the QML, manifest and PNG assets
 over SSH. On webOS versions where Glasshouse marks custom screensavers
 experimental, enable them in the **Screensaver** tab first.
 
@@ -18,7 +18,7 @@ when the TV's SSH server does not offer SFTP.
 
 ```sh
 ssh root@TV_IP 'mkdir -p /var/lib/tvweb/screensavers/dvd-bounce'
-scp -O main.qml saver.json dvd-logo.svg root@TV_IP:/var/lib/tvweb/screensavers/dvd-bounce/
+scp -O main.qml saver.json logo-*.png preview.png root@TV_IP:/var/lib/tvweb/screensavers/dvd-bounce/
 ```
 
 Select **DVD Bounce** in **Screensaver**, then click **Start screen saver**.
@@ -35,3 +35,9 @@ and the TV scales that window to the panel.
 
 DVD artwork source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DVD_logo.svg).
 The DVD logo is a trademark of its respective owners.
+
+## Version 1.1.1
+
+Uses transparent 864-pixel PNG assets rendered from the supplied vector,
+with eight bounce colors and Glasshouse brightness support.
+The logo is 40% larger than version 1.1.0.
