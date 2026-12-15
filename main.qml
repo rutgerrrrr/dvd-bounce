@@ -14,15 +14,13 @@ WebOSWindow {
 
     property real level: __TVWEB_LEVEL__
     property real hue: Math.random()
-    readonly property real startPhaseX: Math.random() * 2
-    readonly property real startPhaseY: Math.random() * 2
-    property real phaseX: startPhaseX
-    property real phaseY: startPhaseY
-    readonly property bool movingRight: phaseX % 2 < 1
-    readonly property bool movingDown: phaseY % 2 < 1
+    property real velocityX: (Math.random() < 0.5 ? -1 : 1) * 148.2
+    property real velocityY: (Math.random() < 0.5 ? -1 : 1) * 107.9
 
-    onMovingRightChanged: changeColor()
-    onMovingDownChanged: changeColor()
+    Component.onCompleted: {
+        mark.x = Math.random() * rightEdge;
+        mark.y = Math.random() * bottomEdge;
+    }
 
     readonly property real rightEdge: width - mark.width
     readonly property real bottomEdge: height - mark.height
@@ -30,8 +28,6 @@ WebOSWindow {
     Item {
         id: mark
 
-        x: screen.rightEdge * (1 - Math.abs(screen.phaseX % 2 - 1))
-        y: screen.bottomEdge * (1 - Math.abs(screen.phaseY % 2 - 1))
         width: 302.4
         height: width * 465.84 / 1058.4
 
@@ -64,25 +60,33 @@ WebOSWindow {
     }
 
 
-    NumberAnimation {
-        target: screen
-        property: "phaseX"
-        from: screen.startPhaseX
-        to: screen.startPhaseX + 2
-        duration: Math.round(2 * screen.rightEdge / 148.2 * 1000)
-        easing.type: Easing.Linear
-        loops: Animation.Infinite
+    // Fixed increments follow Toasters' approach. A delayed tick never
+    // produces an extra-large catch-up step.
+    Timer {
+        interval: 16
+        repeat: true
         running: screen.visible
-    }
 
-    NumberAnimation {
-        target: screen
-        property: "phaseY"
-        from: screen.startPhaseY
-        to: screen.startPhaseY + 2
-        duration: Math.round(2 * screen.bottomEdge / 107.9 * 1000)
-        easing.type: Easing.Linear
-        loops: Animation.Infinite
-        running: screen.visible
+        onTriggered: {
+            var dt = 0.016;
+            var nextX = mark.x + screen.velocityX * dt;
+            var nextY = mark.y + screen.velocityY * dt;
+            var hitX = nextX < 0 || nextX > screen.rightEdge;
+            var hitY = nextY < 0 || nextY > screen.bottomEdge;
+
+            if (hitX) {
+                nextX = nextX < 0 ? -nextX : 2 * screen.rightEdge - nextX;
+                screen.velocityX = -screen.velocityX;
+            }
+            if (hitY) {
+                nextY = nextY < 0 ? -nextY : 2 * screen.bottomEdge - nextY;
+                screen.velocityY = -screen.velocityY;
+            }
+
+            mark.x = nextX;
+            mark.y = nextY;
+            if (hitX || hitY)
+                screen.changeColor();
+        }
     }
 }

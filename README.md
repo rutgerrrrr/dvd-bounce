@@ -52,3 +52,12 @@ The cache is refreshed at startup and when the logo color changes. Only the
 cached texture moves. A double-resolution cache provides supersampled edge
 smoothing, replacing the multisampled live layer. Motion, size and speed are
 unchanged. This is a performance hypothesis awaiting testing on the TV.
+
+## Version 1.4.1
+
+Uses fixed movement increments on a 16 ms timer, following the timing
+approach in [Toasters](https://github.com/mios01/Toasters/blob/main/Scene.qml).
+The vector cache and supersampled edges remain in use. Late ticks do not
+increase the next movement step. Actual movement speed depends on timer
+delivery, so sustained delays slow the animation instead of catching up.
+The timer interval is a target, not a measured display frame rate.
