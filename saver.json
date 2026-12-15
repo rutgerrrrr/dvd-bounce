@@ -1,0 +1,8 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "name": "DVD Bounce",
+  "description": "A color-changing DVD wordmark bounces around a black screen.",
+  "author": "rutgerrrrr",
+  "uses": ["level"]
+}
