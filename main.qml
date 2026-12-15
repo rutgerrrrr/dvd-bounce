@@ -35,11 +35,28 @@ WebOSWindow {
         width: 302.4
         height: width * 465.84 / 1058.4
 
-        DvdLogo {
+        ShaderEffectSource {
+            id: logoCache
             anchors.fill: parent
-            fillColor: Qt.hsla(screen.hue, 0.78, 0.52, 1)
+            sourceItem: logoArtwork
+            hideSource: true
+            live: false
+            smooth: true
+            textureSize: Qt.size(Math.ceil(width * 2), Math.ceil(height * 2))
             opacity: 0.35 + 0.65 * screen.level
+
+            Component.onCompleted: scheduleUpdate()
         }
+    }
+
+    // The vector artwork stays outside the moving item. Rebuild the cached
+    // texture only when the fill changes, then move the cached texture.
+    DvdLogo {
+        id: logoArtwork
+        width: mark.width
+        height: mark.height
+        fillColor: Qt.hsla(screen.hue, 0.78, 0.52, 1)
+        onFillColorChanged: logoCache.scheduleUpdate()
     }
 
     function changeColor() {

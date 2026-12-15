@@ -44,3 +44,11 @@ time-based. Multisampling requires support from the TV graphics driver.
 Uses continuously looping native NumberAnimation phases for both axes.
 Positions follow reflected paths without restarting animations at walls.
 Preserves logo size, speed, random starts, bounce colors and edge smoothing.
+
+## Version 1.4.0
+
+Caches the vector logo in a ShaderEffectSource with live updates disabled.
+The cache is refreshed at startup and when the logo color changes. Only the
+cached texture moves. A double-resolution cache provides supersampled edge
+smoothing, replacing the multisampled live layer. Motion, size and speed are
+unchanged. This is a performance hypothesis awaiting testing on the TV.
