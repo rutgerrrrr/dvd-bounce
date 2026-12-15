@@ -8,6 +8,11 @@ Item {
     implicitWidth: 1058.4
     implicitHeight: 465.84
 
+    // Smooth geometry edges in a buffer sized to the displayed logo.
+    layer.enabled: true
+    layer.samples: 4
+    layer.smooth: true
+
     Shape {
         width: 1058.4
         height: 465.84

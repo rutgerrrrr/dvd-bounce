@@ -32,3 +32,9 @@ Select DVD Bounce and press Start screen saver.
 - [Qt Quick Shapes](https://doc.qt.io/qt-6/qtquick-shapes-qmlmodule.html)
 
 The DVD logo is a trademark of its respective owners.
+
+## Version 1.2.1
+
+Enables four-sample antialiasing on a layer at the displayed logo size and
+updates motion approximately 60 times per second. Movement speed remains
+time-based. Multisampling requires support from the TV graphics driver.

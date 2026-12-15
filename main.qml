@@ -41,7 +41,7 @@ WebOSWindow {
     }
 
     Timer {
-        interval: 33
+        interval: 16
         running: screen.visible
         repeat: true
 
