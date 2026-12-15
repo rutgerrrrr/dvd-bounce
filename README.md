@@ -1,43 +1,34 @@
 # DVD Bounce
 
-A DVD-style screensaver for Glasshouse on rooted LG webOS TVs. The wordmark
-starts at a random position and changes color as it bounces off the edges.
-It runs locally and silently.
+A color-changing DVD logo screensaver for Glasshouse on rooted LG webOS TVs.
+
+## Version 1.2.0
+
+Draws the supplied SVG path using Qt Quick Shapes and PathSvg, with a direct
+fill-color binding. Requires the TV to provide QtQuick.Shapes 1.0
+(Qt 5.10 or later). LG's inclusion of that module needs verification on the TV.
+
+The logo is 40% larger and movement is 30% faster than the original release.
+Glasshouse uses a 1920 × 1080 screensaver window, scaled by the TV.
 
 ## Install
 
-In Glasshouse, open **Screensaver → Community** and use the option to test
-from a URL. Enter `https://github.com/rutgerrrrr/dvd-bounce` if the repository
-is publicly accessible. You can also use the ZIP or copy the QML, manifest and PNG assets
-over SSH. On webOS versions where Glasshouse marks custom screensavers
-experimental, enable them in the **Screensaver** tab first.
+In Glasshouse, open Screensaver → Community and install from
+https://github.com/rutgerrrrr/dvd-bounce, then select DVD Bounce again.
 
-For SSH installation, run these commands from the source directory, replacing
-`TV_IP` with the TV's address. The `-O` option uses legacy SCP, which is useful
-when the TV's SSH server does not offer SFTP.
+For SSH installation, replace TV_IP with the TV's address.
 
 ```sh
 ssh root@TV_IP 'mkdir -p /var/lib/tvweb/screensavers/dvd-bounce'
-scp -O main.qml saver.json logo-*.png preview.png root@TV_IP:/var/lib/tvweb/screensavers/dvd-bounce/
+scp -O main.qml DvdLogo.qml saver.json preview.png root@TV_IP:/var/lib/tvweb/screensavers/dvd-bounce/
 ```
 
-Select **DVD Bounce** in **Screensaver**, then click **Start screen saver**.
-Select LG's default saver in the same tab to switch back.
+Select DVD Bounce and press Start screen saver.
 
-[Glasshouse installation documentation](https://rorygallagher2024.github.io/glasshouse/dashboard/screen-savers/)
+## Sources
 
-## Version 1.1.0
+- [Glasshouse screensaver documentation](https://rorygallagher2024.github.io/glasshouse/development/WRITING-SCREENSAVERS/)
+- [DVD artwork](https://commons.wikimedia.org/wiki/File:DVD_logo.svg)
+- [Qt Quick Shapes](https://doc.qt.io/qt-6/qtquick-shapes-qmlmodule.html)
 
-Uses the supplied DVD vector logo, rasterized at 864 pixels wide for sharp
-edges at its displayed size, with 30% faster movement. Glasshouse's native
-screensaver window remains 1920 × 1080, as required by its QML integration,
-and the TV scales that window to the panel.
-
-DVD artwork source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DVD_logo.svg).
 The DVD logo is a trademark of its respective owners.
-
-## Version 1.1.1
-
-Uses transparent 864-pixel PNG assets rendered from the supplied vector,
-with eight bounce colors and Glasshouse brightness support.
-The logo is 40% larger than version 1.1.0.

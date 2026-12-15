@@ -33,10 +33,9 @@ WebOSWindow {
         width: 302.4
         height: width * 465.84 / 1058.4
 
-        Image {
+        DvdLogo {
             anchors.fill: parent
-            source: "logo-" + Math.floor(screen.hue * 8) + ".png"
-            smooth: true
+            fillColor: Qt.hsla(screen.hue, 0.78, 0.52, 1)
             opacity: 0.35 + 0.65 * screen.level
         }
     }
