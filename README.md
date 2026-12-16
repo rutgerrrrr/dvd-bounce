@@ -61,3 +61,14 @@ The vector cache and supersampled edges remain in use. Late ticks do not
 increase the next movement step. Actual movement speed depends on timer
 delivery, so sustained delays slow the animation instead of catching up.
 The timer interval is a target, not a measured display frame rate.
+
+## Version 1.4.2
+
+Catalog submission packaging adds an MIT license, artwork attribution and a
+webOS 9 minimum for Qt Quick Shapes. The animation matches version 1.4.1.
+
+## License
+
+The screensaver code is MIT licensed. The DVD logo is sourced from Wikimedia
+Commons, File:DVD_logo.svg, marked PD-textlogo. Trademark rights remain with
+their respective owners. See THIRD_PARTY_NOTICES.txt.

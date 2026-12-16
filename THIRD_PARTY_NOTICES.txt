@@ -1,0 +1,9 @@
+DVD logo artwork
+
+The path in DvdLogo.qml and the preview use the DVD logo from Wikimedia
+Commons, File:DVD_logo.svg, attributed there to Fleshgrinder with the current
+official-vector revision uploaded by DigitalIceAge.
+
+Wikimedia Commons marks the artwork PD-textlogo (public domain).
+The DVD logo is a trademark of its respective owners.
+The MIT license covers the screensaver code. It grants no trademark rights.

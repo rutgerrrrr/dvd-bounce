@@ -1,10 +1,14 @@
 {
   "manifest": 1,
-  "version": "1.4.1",
+  "version": "1.4.2",
   "name": "DVD Bounce",
   "description": "A color-changing DVD wordmark bounces around a black screen.",
   "author": "rutgerrrrr",
   "uses": [
     "level"
-  ]
+  ],
+  "license": "MIT",
+  "requires": {
+    "webos": 9
+  }
 }
